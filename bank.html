@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nusara Bank Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{
+  background:#e9eef5;
+  display:flex;
+  justify-content:center;
+  padding:40px 0;
+}
+.app{
+  width:390px;
+  background:#fff;
+  border-radius:28px;
+  box-shadow:0 30px 60px rgba(0,0,0,0.15);
+  overflow:hidden;
+}
+.logo-login{
+  text-align:center;
+  padding:25px 20px 10px 20px;
+}
+.logo-login img{
+  width:160px;
+}
+.header{
+  background:linear-gradient(135deg,#1e3c72,#2a5298);
+  color:white;
+  padding:25px;
+}
+.balance{
+  margin-top:8px;
+  font-size:26px;
+  font-weight:700;
+}
+.content{padding:20px}
+label{
+  font-size:13px;
+  color:#555;
+}
+input, select{
+  width:100%;
+  padding:12px;
+  margin:6px 0 14px 0;
+  border-radius:12px;
+  border:1px solid #ddd;
+  font-size:14px;
+}
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  background:#2563eb;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+}
+button:hover{opacity:.9}
+.hidden{display:none}
+
+/* RECEIPT */
+.receipt{
+  margin-top:25px;
+  border-radius:20px;
+  padding:22px;
+  background:white;
+  border:1px solid #e5e7eb;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+.logo-bank{
+  text-align:center;
+  margin-bottom:15px;
+}
+.logo-bank img{
+  width:130px;
+}
+.receipt-header{
+  text-align:center;
+  margin-bottom:18px;
+}
+.success-icon{
+  font-size:28px;
+  color:#16a34a;
+}
+.row{
+  display:flex;
+  justify-content:space-between;
+  margin:8px 0;
+  font-size:14px;
+}
+.divider{
+  height:1px;
+  background:#e5e7eb;
+  margin:14px 0;
+}
+.total{
+  font-weight:700;
+}
+.logout{
+  background:#e5e7eb;
+  color:#333;
+  margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<!-- LOGIN -->
+<div id="loginScreen">
+
+  <div class="logo-login">
+    <img src="nusara.png">
+  </div>
+
+  <div class="content">
+    <h2 style="text-align:center;margin-bottom:20px;">Login Nusara Bank</h2>
+    <label>Username</label>
+    <input type="text" id="username">
+    <label>Password</label>
+    <input type="password" id="password">
+    <button onclick="login()">Masuk</button>
+  </div>
+
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+  <div class="header">
+    <h2>Saldo Tersedia</h2>
+    <div class="balance">Rp <span id="balanceDisplay"></span></div>
+  </div>
+
+  <div class="content">
+    <h3 style="margin-bottom:15px;">Transfer</h3>
+
+    <label>Tujuan Transfer</label>
+    <select id="transferType">
+      <option value="">-- Pilih Tujuan --</option>
+      <option>BCA</option>
+      <option>BNI</option>
+      <option>BRI</option>
+      <option>MANDIRI</option>
+      <option>SEABANK</option>
+      <option>BANK JAGO</option>
+      <option>DANA</option>
+      <option>GOPAY</option>
+      <option>OVO</option>
+      <option>LINK AJA</option>
+      <option>SHOPEEPAY</option>
+    </select>
+
+    <label>Nama Penerima</label>
+    <input type="text" id="recipientName">
+
+    <label>Nomor Rekening / Nomor Ewallet</label>
+    <input type="text" id="recipientAccount">
+
+    <label>Nominal Transfer</label>
+    <input type="text" id="amount" placeholder="0">
+
+    <button onclick="transfer()">Kirim Transfer</button>
+
+    <!-- RECEIPT -->
+    <div class="receipt hidden" id="receipt">
+
+      <div class="logo-bank">
+        <img src="nusara.png">
+      </div>
+
+      <div class="receipt-header">
+        <div class="success-icon">✓</div>
+        <h3 style="color:#16a34a;">Transaksi Berhasil</h3>
+      </div>
+
+      <div class="row"><span>ID Transaksi</span><span id="rRef"></span></div>
+      <div class="row"><span>Tanggal</span><span id="rDate"></span></div>
+
+      <div class="divider"></div>
+
+      <div class="row"><span>Bank Pengirim</span><span>Nusara Bank Digital</span></div>
+      <div class="row"><span>Nama Pengirim</span><span>BUDIONO SIREGAR</span></div>
+
+      <div class="divider"></div>
+
+      <div class="row"><span>Tujuan Transfer</span><span id="rType"></span></div>
+      <div class="row"><span>Nama Penerima</span><span id="rName"></span></div>
+      <div class="row"><span>No. Tujuan</span><span id="rAccount"></span></div>
+
+      <div class="divider"></div>
+
+      <div class="row"><span>Nominal Transfer</span><span id="rAmount"></span></div>
+      <div class="row"><span>Biaya Admin</span><span>Rp 0</span></div>
+
+      <div class="divider"></div>
+
+      <div class="row total"><span>Total Debit</span><span id="rTotal"></span></div>
+
+    </div>
+
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+let balance = 10000000;
+
+document.getElementById("amount").addEventListener("input", function(){
+  let value = this.value.replace(/\D/g, "");
+  this.value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+});
+
+function login(){
+  if(username.value==="admin" && password.value==="1234"){
+    loginScreen.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+    updateBalance();
+  } else {
+    alert("Login gagal");
+  }
+}
+
+function updateBalance(){
+  balanceDisplay.innerText = balance.toLocaleString("id-ID");
+}
+
+function generateRef(){
+  return "NSR"+Date.now();
+}
+
+function transfer(){
+  let rawAmount = amount.value.replace(/\./g,"");
+  let amt = parseInt(rawAmount);
+
+  if(!transferType.value || !recipientName.value || !recipientAccount.value || !amt){
+    alert("Lengkapi data");
+    return;
+  }
+
+  if(amt>balance){
+    alert("Saldo tidak mencukupi");
+    return;
+  }
+
+  balance -= amt;
+  updateBalance();
+
+  rRef.innerText = generateRef();
+  rDate.innerText = new Date().toLocaleString("id-ID")+" WIB";
+  rType.innerText = transferType.value;
+  rName.innerText = recipientName.value;
+  rAccount.innerText = recipientAccount.value;
+  rAmount.innerText = "Rp "+amt.toLocaleString("id-ID");
+  rTotal.innerText = "Rp "+amt.toLocaleString("id-ID");
+
+  receipt.classList.remove("hidden");
+}
+
+function logout(){
+  location.reload();
+}
+</script>
+
+</body>
+</html>
